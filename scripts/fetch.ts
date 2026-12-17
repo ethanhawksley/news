@@ -9,21 +9,26 @@ if (fs.existsSync(todayFile) && !force) {
   process.exit();
 }
 
-const blockedDomains = new Set([
+const blockedDomains = [
   'twitter.com',
   'x.com',
   'reddit.com',
-  'old.reddit.com',
   'linkedin.com',
   'youtube.com',
-]);
+  'youtu.be',
+];
 
 function isBlocked(url: string) {
   const domain = new URL(url).hostname;
 
+  const isBlockedDomain = blockedDomains.some(
+    (blockedDomain) =>
+      domain === blockedDomain || domain.endsWith(`.${blockedDomain}`),
+  );
+
   const isStatusDomain = domain.startsWith('status.');
 
-  return blockedDomains.has(domain) || isStatusDomain;
+  return isBlockedDomain || isStatusDomain;
 }
 
 const bareUsernameDomains = new Set([
@@ -122,7 +127,7 @@ lobstersPosts = lobstersPosts
 
 const todayHnPosts = [];
 for (const post of hnPosts) {
-  if (!post.url || !post.title || !post.objectID || !isBlocked(post.url))
+  if (!post.url || !post.title || !post.objectID || isBlocked(post.url))
     continue;
 
   if (!previousUrls.has(post.url)) {
@@ -143,7 +148,8 @@ for (const post of hnPosts) {
 
 const todayLobstersPosts = [];
 for (const post of lobstersPosts) {
-  if (!post.url || !post.title || !post.comments_url) continue;
+  if (!post.url || !post.title || !post.comments_url || isBlocked(post.url))
+    continue;
 
   if (!previousUrls.has(post.url)) {
     previousUrls.add(post.url);
