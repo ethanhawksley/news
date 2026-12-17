@@ -9,6 +9,23 @@ if (fs.existsSync(todayFile) && !force) {
   process.exit();
 }
 
+const blockedDomains = new Set([
+  'twitter.com',
+  'x.com',
+  'reddit.com',
+  'old.reddit.com',
+  'linkedin.com',
+  'youtube.com',
+]);
+
+function isBlocked(url: string) {
+  const domain = new URL(url).hostname;
+
+  const isStatusDomain = domain.startsWith('status.');
+
+  return blockedDomains.has(domain) || isStatusDomain;
+}
+
 const bareUsernameDomains = new Set([
   'github.com',
   'codeberg.org',
@@ -16,8 +33,6 @@ const bareUsernameDomains = new Set([
   'huggingface.co',
   'dev.to',
   'medium.com',
-  'twitter.com',
-  'x.com',
   'buttondown.com',
   'patreon.com',
 ]);
@@ -106,7 +121,8 @@ lobstersPosts = lobstersPosts
 
 const todayHnPosts = [];
 for (const post of hnPosts) {
-  if (!post.url || !post.title || !post.objectID) continue;
+  if (!post.url || !post.title || !post.objectID || !isBlocked(post.url))
+    continue;
 
   if (!previousUrls.has(post.url)) {
     previousUrls.add(post.url);
