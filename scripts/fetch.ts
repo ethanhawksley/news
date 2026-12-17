@@ -66,10 +66,11 @@ function shuffleArray(array: any[]) {
 }
 
 const timestampInSeconds = Math.floor(Date.now() / 1000);
-const timestamp48HoursAgoInSeconds = timestampInSeconds - 60 * 60 * 24 * 2;
+const timestamp36HoursAgoInSeconds = timestampInSeconds - 60 * 60 * 36;
+const timestamp48HoursAgoInSeconds = timestampInSeconds - 60 * 60 * 48;
 
 const hnResponse = await fetch(
-  `https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=50&numericFilters=created_at_i%3E${timestamp48HoursAgoInSeconds}`,
+  `https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=50&numericFilters=created_at_i%3E${timestamp36HoursAgoInSeconds}`,
   { headers: { 'User-Agent': 'news.hawksley.dev aggregator' } },
 );
 const hnJson = await hnResponse.json();
