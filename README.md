@@ -6,7 +6,7 @@
 
 ## Features
 
-- Shows the top 10 Hacker News and the top 5 Lobsters posts
+- Shows the top 6 Hacker News and the top 4 Lobsters posts
 - Updates daily
 - Permanent archive of previous days, sorted by month
 - Lightweight to load
