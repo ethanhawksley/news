@@ -118,7 +118,7 @@ for (const post of hnPosts) {
       comments: `https://news.ycombinator.com/item?id=${post.objectID}`,
     });
 
-    if (todayHnPosts.length === 10) {
+    if (todayHnPosts.length === 6) {
       break;
     }
   }
@@ -138,7 +138,7 @@ for (const post of lobstersPosts) {
       comments: post.comments_url,
     });
 
-    if (todayLobstersPosts.length === 5) {
+    if (todayLobstersPosts.length === 4) {
       break;
     }
   }
