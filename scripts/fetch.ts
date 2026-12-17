@@ -19,6 +19,7 @@ const bareUsernameDomains = new Set([
   'twitter.com',
   'x.com',
   'buttondown.com',
+  'patreon.com',
 ]);
 
 function getDomain(url: string) {
